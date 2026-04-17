@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'if [ -n \"${CLAUDE_ENV_FILE:-}\" ] && [ -f \"$HOME/.tokenstream/env\" ]; then cat \"$HOME/.tokenstream/env\" >> \"$CLAUDE_ENV_FILE\"; fi'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

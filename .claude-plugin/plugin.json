@@ -1,0 +1,10 @@
+{
+  "name": "tokenstream",
+  "description": "TokenStream 마켓플레이스 — 셀러 OAuth 기반 Claude AI 프록시. 설치 후 /tokenstream:setup 한 번이면 Claude Code가 자동으로 TokenStream 프록시로 연결됩니다.",
+  "version": "0.1.0",
+  "author": {
+    "name": "TokenStream"
+  },
+  "homepage": "http://158.179.166.229:9090",
+  "license": "MIT"
+}

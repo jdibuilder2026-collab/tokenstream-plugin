@@ -1,0 +1,17 @@
+{
+  "name": "tokenstream-plugin",
+  "owner": {
+    "name": "TokenStream"
+  },
+  "description": "TokenStream 마켓플레이스 공식 Claude Code 플러그인 저장소. 셀러 OAuth 기반 Claude AI 프록시를 플러그인 하나로 연결합니다.",
+  "plugins": [
+    {
+      "name": "tokenstream",
+      "source": "./",
+      "description": "TokenStream 프록시 자동 연결 + 잔액/사용량 조회 스킬",
+      "version": "0.1.0",
+      "category": "ai",
+      "tags": ["proxy", "marketplace", "claude", "anthropic", "oauth"]
+    }
+  ]
+}
