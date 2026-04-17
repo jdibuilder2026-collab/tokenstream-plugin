@@ -46,27 +46,23 @@ if [ "$interval" -gt 0 ] 2>/dev/null; then
 fi
 
 cat <<EOF
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔐  TokenStream 계정 승인이 필요합니다
 
-  1. 브라우저에서 아래 URL을 열어 로그인하세요:
-       ${verify_uri}
+[TokenStream] 브라우저 승인이 필요합니다.
 
-  2. 아래 승인 코드를 입력하세요:
+  ▶ 원샷 링크 (권장, URL+코드 포함):
+    ${verify_uri}?code=${user_code}
 
-       ┌─────────────────┐
-       │   ${user_code}    │
-       └─────────────────┘
+  ▶ 또는 수동 입력:
+    URL:   ${verify_uri}
+    코드:  ${user_code}
 
-     (한번에 URL+코드가 들어간 링크: ${verify_uri}?code=${user_code})
+브라우저에서 "승인하기"를 누르면 이 스크립트가 자동으로 이어서 설정을 저장합니다.
 
-  3. 승인 버튼을 누르면 이 터미널이 자동으로 이어서 설정됩니다.
-     창을 닫지 마세요.
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 EOF
 
 # --- 2) poll ---
 elapsed=0
+next_notice=60     # 60초마다 살아있다고 알림 (\r 대신 개행)
 while [ "$elapsed" -lt "$TIMEOUT_SECONDS" ]; do
   sleep "$POLL_INTERVAL"
   elapsed=$((elapsed + POLL_INTERVAL))
@@ -79,10 +75,14 @@ while [ "$elapsed" -lt "$TIMEOUT_SECONDS" ]; do
   status=$(printf '%s' "$poll_json" | jq -r '.status // "unknown"')
   case "$status" in
     pending)
-      printf "\r  ⏳  승인 대기 중... (경과 %ds)" "$elapsed" >&2
+      if [ "$elapsed" -ge "$next_notice" ]; then
+        echo "  ... 승인 대기 중 (${elapsed}s / ${TIMEOUT_SECONDS}s)"
+        next_notice=$((elapsed + 60))
+      fi
       ;;
     approved)
-      printf "\n\n✓ 승인되었습니다. 설정을 적용합니다...\n" >&2
+      echo ""
+      echo "[TokenStream] 승인됨. 설정을 적용합니다."
       api_key=$(printf '%s' "$poll_json" | jq -r '.apiKey // empty')
       base_url=$(printf '%s' "$poll_json" | jq -r '.baseUrl // empty')
       if [ -z "$api_key" ] || [ -z "$base_url" ]; then
